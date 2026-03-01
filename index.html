@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Contact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light+Two&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Session Contact for Alex</h1>
+<div class="container">
+    <div class="card">
+        <h3>Session QR</h3>
+        <img src="https://parakeet.yaoi.tech/sessionqr.png" alt="Session QR Code">
+    </div>
+    <div class="divider"></div>
+    <div class="card">
+        <h3>Session ID</h3>
+        <p id="session-id" onclick="copyText()">059f4327349c94410c91c9caf21190b09bbbfbd285c8c997c9a8e638b8dc613156</p>
+    </div>
+</div>
+<a href="https://yaoi.tech" class="back-btn">Back to Website</a>
+<script>
+function copyText() {
+    const el = document.getElementById('session-id');
+    navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+        el.style.background = '#c8f7c5';
+        el.dataset.original = el.textContent;
+        el.textContent = 'Copied!';
+        setTimeout(() => {
+            el.textContent = el.dataset.original;
+            el.style.background = '#f0f0f0';
+        }, 1500);
+    });
+}
+</script>
+</body>
+</html>
